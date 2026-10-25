@@ -14,7 +14,7 @@ Production, stock, states, failures and experience are computed by the **server*
 
 ## Status
 
-Version 1.3.1. Tested in game in single player during development: placement, container, linking, lights, breaker, alarm, LCD screen, software, powered area, rotation, pick-up, fridge while away, and the Computer Mod integration. **Multiplayer has not been tested in game yet.** Balancing values are starting values.
+Version 1.6.0 was published on the Steam Workshop on 2026-10-25. Static checks and offline regression tests cover the new work; the supplied in-game screenshots confirm the equipment panels visually. Earlier single-player and Windows multiplayer campaigns cover the snapshots documented in the report; the latest changes still need a complete multiplayer pass. Linux is not validated. See the [validation report](https://github.com/cyberbobjr/LiveWire/blob/main/docs/annexes/tests/validation.md). Balancing values remain starting values.
 
 ## Licence
 
@@ -23,4 +23,3 @@ MIT (file `LICENSE` in the repository). No code or asset was taken from any othe
 ## See also
 
 [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started) - [Sandbox Options](https://github.com/cyberbobjr/LiveWire/wiki/EN-11-sandbox-options) - [Equipment](https://github.com/cyberbobjr/LiveWire/wiki/EN-02-equipment) - [Electrical skill and maintenance](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance) - [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/EN-13-faq)
-

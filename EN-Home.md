@@ -10,6 +10,16 @@ Live Wire is a Project Zomboid **Build 42.21** mod (mod id `batman_LiveWire`, [W
 
 New here? Start with [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started).
 
+## Version 1.6.0
+
+A substantial minor update: control lighting and appliances from a working electrical panel, open an LCD on each device and manage its connections from one window. Stack two power banks, inspect consumers and cable links, and plan production with the three-day forecast and event log.
+
+Solar orientation and dirt, battery testing and repair, salvage, electrical work risks, revised recipes and broader equipment loot add more depth to the Electrical skill. See the [changelog](https://github.com/cyberbobjr/LiveWire/blob/main/CHANGELOG.md), [recipes](https://github.com/cyberbobjr/LiveWire/wiki/EN-08-recipes) and [maintenance guide](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance).
+
+![Electrical panel with separate lighting and equipment circuits](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot6.png)
+
+![Power-bank, inverter and electrical-panel screens on the same installation](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot7.png)
+
 ## Pages
 
 - [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started)

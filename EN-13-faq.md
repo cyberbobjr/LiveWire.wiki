@@ -2,7 +2,7 @@
 
 # FAQ
 
-Short answers about Live Wire (`batman_LiveWire`, Project Zomboid Build 42.21, version 1.3.1). The mod is published on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3821807453). Multiplayer has not been tested in game yet. For details, follow the links to the matching pages.
+Short answers about Live Wire (`batman_LiveWire`, Project Zomboid Build 42.21, version 1.6.0). The mod is published on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3821807453). See [Multiplayer](https://github.com/cyberbobjr/LiveWire/wiki/EN-12-multiplayer#status) for the validation scope of this update. For details, follow the links to the matching pages.
 
 ## Getting started
 
@@ -13,7 +13,7 @@ No. One source and one inverter is the minimal system. Without batteries the hou
 One source (solar panel 100 W, wind turbine 400 W or water wheel 120 W) and one inverter, linked by electric wire. Every powered appliance within 20 tiles and 3 floors of the inverter is then powered, with no per-appliance wiring. See [Equipment](https://github.com/cyberbobjr/LiveWire/wiki/EN-02-equipment).
 
 **Which Electrical level do I need for what?**
-Power bank, low battery alarm and soundproofing kit: level 2. Solar panel, breaker panel and backup generator: level 3. Inverter: level 5. Wind turbine, deep-cycle battery and management computer: level 6. Water wheel and load shedding: level 7. Overhaul and solar cells from scrap: level 8. Reading a tester (powered or not) needs no level. See [Electrical skill and maintenance](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance) and [Recipes](https://github.com/cyberbobjr/LiveWire/wiki/EN-08-recipes).
+Power bank, low battery alarm and soundproofing kit: level 2. Solar panel, breaker panel and backup generator: level 3. Inverter: level 5. Place/pick up wind turbines and water wheels: level 2. Final turbine assembly, deep-cycle battery and management computer: level 6. Water-wheel crafting and load shedding: level 7. Overhaul and solar cells from scrap: level 8. Reading a tester (powered or not) needs no level. See [Electrical skill and maintenance](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance) and [Recipes](https://github.com/cyberbobjr/LiveWire/wiki/EN-08-recipes).
 
 ## Wiring
 
@@ -24,7 +24,7 @@ The range is 12 tiles (sandbox `LinkRange`, 4 to 30), at most 1 floor apart. The
 Right-click the device, "Live Wire", then its name, then "Connect to an inverter" and pick the inverter (the list shows distance and wires). Or right-click the inverter and use "Connect equipment" or "Disconnect equipment". The device menu also has "Disconnect from the inverter". See [Wiring](https://github.com/cyberbobjr/LiveWire/wiki/EN-03-wiring).
 
 **How many of each device per network?**
-Any number of sources and power banks per inverter, but only one inverter per network. At most one breaker, one alarm, one management computer and one backup generator per network. See [Wiring](https://github.com/cyberbobjr/LiveWire/wiki/EN-03-wiring).
+Any number of sources and power banks per inverter, with up to four coupled inverters per network. At most one breaker, one alarm, one management computer and one backup generator per network. See [Wiring](https://github.com/cyberbobjr/LiveWire/wiki/EN-03-wiring).
 
 **What happens when I pick up the inverter?**
 Its whole network is disconnected. Rotating it keeps the links. A picked-up source keeps its condition, but when placed again it is "Not connected" until you link it. See [Wiring](https://github.com/cyberbobjr/LiveWire/wiki/EN-03-wiring).
@@ -32,7 +32,7 @@ Its whole network is disconnected. Rotating it keeps the links. A picked-up sour
 ## Production
 
 **How many panels does a house need?**
-There is no limit; productions add up. Example for a fridge-freezer and 10 lights (about 4.1 kWh per day): 4 panels give 3.8 kWh in summer and 2.4 in winter (deficit), 6 panels plus 1 wind turbine give 6.3 and 4.3, and 1 water wheel plus 2 panels give 4.8 and 4.1. See [Production and calculations](https://github.com/cyberbobjr/LiveWire/wiki/EN-04-production-and-calculations).
+There is no limit; productions add up. A reference day (fridge-freezer, 10 lights for 6 h, TV for 3 h) needs about 3.8 kWh with the game values and 7.4 kWh with Realistic 1993. In winter, 6 panels plus 1 wind turbine give about 4.3 kWh (enough for the game values), and 1 water wheel plus 8 panels about 7.7 kWh (enough for Realistic 1993). See [Production and calculations](https://github.com/cyberbobjr/LiveWire/wiki/EN-04-production-and-calculations#sizing-example).
 
 **What wind speed does the turbine need?**
 It produces nothing below 10 km/h, reaches 100 % (400 W) from 45 to 85 km/h, and brakes automatically above 85 km/h. In between, 25 km/h gives about 31 W and 40 km/h about 252 W. Wind counts +15 % per floor up to the 3rd. See [Production and calculations](https://github.com/cyberbobjr/LiveWire/wiki/EN-04-production-and-calculations).
@@ -49,10 +49,10 @@ A 14 h winter night for a fridge-freezer and 10 lights needs about 2.4 kWh: roug
 ## Storage and appliances
 
 **Do fridges keep working when I leave the area?**
-Yes, as long as there is power. The server simulates every 10 game minutes even with nobody nearby (sandbox `SimulateUnloaded`). Checked in single player: a steak in a powered fridge with the player 300 tiles away for 10 game hours aged 0.083 day instead of 0.417. The power state found when the area reloads counts for the whole absence. See [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started).
+Yes, as long as there is power. The server simulates every 10 game minutes even with nobody nearby (sandbox `SimulateUnloaded`). Checked in single player: a steak in a powered fridge with the player 300 tiles away for 10 game hours aged 0.083 day instead of 0.417. Catch-up replays power changes retained for 60 game days; older missing history cannot be recovered. See [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started).
 
 **What consumes power?**
-Light 2 W, radio 10 W, television 30 W, fridge alone 80 W, stove, microwave, washer and dryer 90 W each, fridge-freezer 130 W, a stacked washer + dryer up to 1,800 W. The inverter itself uses 20 W idle. See [Production and calculations](https://github.com/cyberbobjr/LiveWire/wiki/EN-04-production-and-calculations).
+It depends on the sandbox `ConsumptionProfile`. With the default game values: light 2 W, radio 10 W, television 30 W, fridge alone 80 W, stove, microwave, washer and dryer 90 W each, fridge-freezer 130 W, a stacked washer + dryer up to 1,800 W. With Realistic 1993: light 60 W, television 80 W, fridge-freezer 130 W, electric cooker 2,000 W, dryer 3,000 W. The inverter itself uses 20 W idle. See [Production and calculations](https://github.com/cyberbobjr/LiveWire/wiki/EN-04-production-and-calculations#appliance-consumption).
 
 **Why did the breaker (or the inverter) trip?**
 The demand of the house appliances went above 1,500 W, for example a stacked washer + dryer. With a breaker panel, the breaker trips and the inverter takes no damage; use "Reset the breaker" once the load is lower. Without a breaker, the inverter trips and loses 3 condition points; use "Reset" on it. See [Optional equipment](https://github.com/cyberbobjr/LiveWire/wiki/EN-06-optional-equipment).
@@ -72,7 +72,7 @@ No, the inverter has its own LCD screen ("Open the inverter screen", 5 pages). A
 Without them, a vanilla desktop computer linked to the inverter opens the software on the mod's own computer screen. With the optional Computer Mod (Workshop 3725497089) or Laptop Mod (3798992436), the software comes on a disk and appears as a "Live Wire" app on their desktop. See [Inverter screen and software](https://github.com/cyberbobjr/LiveWire/wiki/EN-05-inverter-screen-and-software).
 
 **Where do I find the disk?**
-"Disk: Live Wire Management Software" is found in computer loot, and only when the Computer Mod is active: computer crates (about 7.8 % per container), university electrical desks (7.8 %), electronics store computers (2.0 %), among others. Right-click the computer with the disk and choose "Install the Live Wire software". See [Loot tables](https://github.com/cyberbobjr/LiveWire/wiki/EN-09-loot-tables).
+"Disk: Live Wire Management Software" is found in computer loot, when Computer Mod or Laptop Mod is active: computer crates (about 7.8 % per container), university electrical desks (7.8 %), electronics store computers (2.0 %), among others. Right-click the computer with the disk and choose "Install the Live Wire software". See [Loot tables](https://github.com/cyberbobjr/LiveWire/wiki/EN-09-loot-tables).
 
 ## Noise and zombies
 
@@ -88,18 +88,18 @@ Zombies hear a running inverter within 2 tiles (sandbox `InverterNoiseRadius`, 0
 Per game days, roughly: solar panel -1 per 10 days, wind turbine -1 per 4, water wheel -1 per 6, inverter -1 per 5 while on (twice as fast above 80 % load), breaker -1 per 15, power bank and alarm -1 per 30. Storm damage is off by default (`StormDamage`). See [Electrical skill and maintenance](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance).
 
 **How do I repair or overhaul a device?**
-Repair: 1 electronics scrap + 1 electric wire, gaining 5 + your Electrical level points (up to 90), with a failure chance of max(5, 40 - 5 x level) % that loses the parts. Overhaul (level 8, 4 scrap + 2 wires) restores 100. A battery can be reconditioned at level 4 (+15 condition, cap 80). See [Electrical skill and maintenance](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance).
+Repair: 1 electronics scrap + 1 electric wire, gaining 5 + your Electrical level points (up to 90), with a failure chance of max(5, 40 - 5 x level) % that loses the parts. Overhaul (level 8, 4 scrap + 2 wires) restores 100. A battery can be reconditioned at level 4 (6 when dead): kept screwdriver, scrap, wire and 0.5 L water; +15 condition, cap 80, four repairs maximum. See [Electrical skill and maintenance](https://github.com/cyberbobjr/LiveWire/wiki/EN-10-electrical-skill-and-maintenance).
 
 ## Multiplayer and server
 
 **Does it work on a dedicated server?**
-It is designed for it: production, stock, states, failures and experience are computed by the server, which re-checks every client request. **Multiplayer has not been tested in game yet**, only single player. See [Multiplayer](https://github.com/cyberbobjr/LiveWire/wiki/EN-12-multiplayer).
+It is designed for it: production, stock, states, failures and experience are computed by the server, which re-checks every client request. Earlier in-game campaigns covered single player and a Windows dedicated server with two clients; the validation report distinguishes those snapshots from the latest changes. See [Multiplayer](https://github.com/cyberbobjr/LiveWire/wiki/EN-12-multiplayer).
 
 **What are the Workshop ID and Mod ID?**
 The Mod ID is `batman_LiveWire`. The Workshop ID is `3821807453`. You can also copy `Contents/mods/batman_LiveWire` into `Zomboid/mods`. See [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started#installation).
 
 **Which sandbox options matter for a server?**
-Page "Live Wire": `PowerScale`, source multipliers (`SolarMultiplier`, `WindMultiplier`, `HydroMultiplier`), `BatteryCapacityMultiplier`, wear multipliers, `LinkRange`, `WirePerTiles`, `SkillGates` and `SimulateUnloaded` (default on). If the server pauses when empty, the installation pauses too. See [Sandbox options](https://github.com/cyberbobjr/LiveWire/wiki/EN-11-sandbox-options).
+Page "Live Wire": `ConsumptionProfile` (ultra-realistic 1993, realistic 1993, game values, comfort), `PowerScale`, source multipliers (`SolarMultiplier`, `WindMultiplier`, `HydroMultiplier`), `BatteryCapacityMultiplier`, wear multipliers, `LinkRange`, `WirePerTiles`, `SkillGates` and `SimulateUnloaded` (default on). If the server pauses when empty, the installation pauses too. See [Sandbox options](https://github.com/cyberbobjr/LiveWire/wiki/EN-11-sandbox-options).
 
 **Who can use an installation, and does it lag?**
 Shared installations follow the vanilla safehouse rules. The software may lag up to 10 game minutes. Vanilla generators are unchanged: if a generator and an inverter cover the same appliances, both pay. See [Multiplayer](https://github.com/cyberbobjr/LiveWire/wiki/EN-12-multiplayer).
@@ -107,7 +107,7 @@ Shared installations follow the vanilla safehouse rules. The software may lag up
 ## Compatibility
 
 **Can I use it with other energy mods?**
-Other energy mods are not supported together with Live Wire. Live Wire is an original creation: no code or asset was taken from any other mod. The only optional links are the Computer Mod and the Laptop Mod. See [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started).
+Other energy mods are not supported together with Live Wire. Live Wire is an original creation: no code or asset was taken from any other mod. Optional integrations include Computer Mod, Laptop Mod, Project Viewpoint and Useful Barrels. See [Getting started](https://github.com/cyberbobjr/LiveWire/wiki/EN-01-getting-started).
 
 ## Troubleshooting
 

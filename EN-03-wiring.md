@@ -47,6 +47,20 @@ The vanilla generator (backup) and the vanilla desktop computer (management) are
 
 Open the inverter screen, Turn on / Turn off, Reset (after a trip), Show the powered area (a cyan circle on the ground), Connect equipment, Disconnect equipment, Soundproof the inverter, Inspect, Repair, Overhaul.
 
+## Wire equipment from one window
+
+Click nearby Live Wire equipment directly. Sources and alarms open the wiring
+window. From an inverter LCD or bank LCD, press **Connections**. The electrical
+board controls circuits and resets overload protection.
+
+Choose an inverter, select equipment, then **Connect** or **Disconnect**. Your
+character walks to it; wire costs and skill requirements still apply. The window
+stays open for the next device. **Refresh** finds newly placed equipment. Devices
+on another network are labelled; disconnect them from that network first.
+
+Right-click menus remain available. Inverter coupling and pump barrels keep their
+specific controls.
+
 ## See also
 
 [Equipment](https://github.com/cyberbobjr/LiveWire/wiki/EN-02-equipment) - [Inverter Screen and Software](https://github.com/cyberbobjr/LiveWire/wiki/EN-05-inverter-screen-and-software) - [Optional Equipment](https://github.com/cyberbobjr/LiveWire/wiki/EN-06-optional-equipment) - [Sandbox Options](https://github.com/cyberbobjr/LiveWire/wiki/EN-11-sandbox-options)
