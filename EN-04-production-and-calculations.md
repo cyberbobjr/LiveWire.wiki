@@ -45,20 +45,19 @@ Sine curve between the season's dawn and dusk. Clouds leave 20 % at full overcas
 ## Wind turbine (400 W)
 
 - 0 below 10 km/h.
-- ((v - 10) / 35)^3 between 10 and 45 km/h.
-- 100 % from 45 to 85 km/h.
+- (v / 30)^3 between 10 and 30 km/h.
+- 100 % from 30 to 85 km/h.
 - 0 above 85 km/h (automatic brake).
 - Wind is +15 % per floor, up to the 3rd.
 
 | Wind (km/h) | Share of nominal | Power |
 |---|---|---|
 | 0 | 0 % | 0 W |
-| 10 | 0 % | 0 W |
-| 20 | 2 % | about 9 W |
-| 25 | 8 % | about 31 W |
-| 30 | 19 % | about 75 W |
-| 40 | 63 % | about 252 W |
-| 45 | 100 % | 400 W |
+| 10 | 4 % | about 15 W |
+| 15 | 13 % | about 50 W |
+| 20 | 30 % | about 119 W |
+| 25 | 58 % | about 231 W |
+| 30 | 100 % | 400 W |
 | 60 | 100 % | 400 W |
 | 85 | 100 % | 400 W |
 | 90 | 0 % | 0 W (brake) |
@@ -118,7 +117,7 @@ The sandbox option **`ConsumptionProfile`** sets how much power each switched-on
 
 ### What the realistic profiles change
 
-The inverter limit stays **1,500 W** (up to 6,000 W with [coupled inverters](https://github.com/cyberbobjr/LiveWire/wiki/EN-06-optional-equipment)), in line with the off-grid inverters of the 1990s. In the 1993 profiles:
+The inverter limit stays **1,500 W** (4,500 W for the inverter cabinet; [coupled inverters](https://github.com/cyberbobjr/LiveWire/wiki/EN-06-optional-equipment) add up), in line with the off-grid inverters of the 1990s. In the 1993 profiles:
 
 - An electric cooker (2,000 or 3,000 W) or a dryer trips a single inverter: cook on gas, a wood stove or a campfire, or couple inverters. A breaker panel protects the inverter.
 - Lights become the main night load: switch off empty rooms.
