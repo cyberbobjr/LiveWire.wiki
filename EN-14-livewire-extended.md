@@ -2,7 +2,7 @@
 
 # LiveWire Extended (optional add-on)
 
-**LiveWire Extended** (`batman_LiveWireExtended`, version 2.0.1) is an optional add-on for LiveWire. It needs LiveWire. It adds four ways to bring power where the base mod cannot: a whole building connected to one inverter, an outdoor power terminal with its own zone, breaker boards where each appliance is wired to a breaker (one breaker can feed several appliances), and the breakers, labels and twilight switches that go with them. With the add-on, an inverter powers only what is connected to it, and no longer a radius around itself. Without it, LiveWire works as before.
+**LiveWire Extended** (`batman_LiveWireExtended`, version 2.0.2) is an optional add-on for LiveWire. It needs LiveWire. It adds four ways to bring power where the base mod cannot: a whole building connected to one inverter, an outdoor power terminal with its own zone, breaker boards where each appliance is wired to a breaker (one breaker can feed several appliances), and the breakers, labels and twilight switches that go with them. With the add-on, an inverter powers only what is connected to it, and no longer a radius around itself. Without it, LiveWire works as before.
 
 ![Diagram: without a board, with a board, outdoor terminal](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/diagrams/diagram_extended_en.png)
 
@@ -95,7 +95,7 @@ A **breaker board** (8, 16 or 24 modules) hangs on an inside wall of a building.
 
 ### Enlarge a board
 
-A board you placed grows in place, from 8 to 16 and then 24 modules. Right-click it > **Enlarge the board (8 → 16 modules)**. The menu shows the next size: a 16-module board offers 16 → 24. Enlarging needs Electrical level 3, a screwdriver, **1 Steel Sheet - Small** and **4 Screws** in your inventory. Breakers, labels and appliances are kept. The game's own wall boxes cannot be enlarged, and a 24-module board cannot grow further.
+A board you placed grows in place, from 8 to 16 and then 24 modules. Right-click it > **Enlarge the board (8 -> 16 modules)**. The menu shows the next size: a 16-module board offers 16 -> 24. Enlarging needs Electrical level 3, a screwdriver, **1 Steel Sheet - Small** and **4 Screws** in your inventory. Breakers, labels and appliances are kept. The game's own wall boxes cannot be enlarged, and a 24-module board cannot grow further.
 
 ### Breakers: 15, 20 and 30 A
 
