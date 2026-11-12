@@ -20,6 +20,7 @@
 - [Multiplayer](https://github.com/cyberbobjr/LiveWire/wiki/EN-12-multiplayer)
 - [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/EN-13-faq)
 - [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/EN-14-livewire-extended)
+- [Developers: the API](https://github.com/cyberbobjr/LiveWire/wiki/EN-15-developers)
 
 [Français](https://github.com/cyberbobjr/LiveWire/wiki/FR-Home)
 
@@ -41,6 +42,7 @@
 - [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur)
 - [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/FR-13-faq)
 - [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended)
+- [Développeurs : l'API](https://github.com/cyberbobjr/LiveWire/wiki/FR-15-developpeurs)
 
 [English](https://github.com/cyberbobjr/LiveWire/wiki/EN-Home)
 

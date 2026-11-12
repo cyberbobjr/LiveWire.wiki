@@ -6,11 +6,11 @@
 
 ![LiveWire](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot4.png)
 
-**LiveWire** (version 2.0.0, ID du mod `batman_LiveWire`, [objet Workshop 3821807453](https://steamcommunity.com/sharedfiles/filedetails/?id=3821807453)) est un mod pour Project Zomboid **Build 42.21** (il fonctionne aussi en Build 42.22). Il ajoute panneaux photovoltaïques, éoliennes et roues à aubes, batteries rangées dans une powerbank, un onduleur qui alimente la maison et une pompe à eau qui alimente les robinets depuis des barils. La compétence Électricité devient un métier.
+**LiveWire** (version 2.0.1, ID du mod `batman_LiveWire`, [objet Workshop 3821807453](https://steamcommunity.com/sharedfiles/filedetails/?id=3821807453)) est un mod pour Project Zomboid **Build 42.21** (il fonctionne aussi en Build 42.22). Il ajoute panneaux photovoltaïques, éoliennes et roues à aubes, batteries rangées dans une powerbank, un onduleur qui alimente la maison et une pompe à eau qui alimente les robinets depuis des barils. La compétence Électricité devient un métier.
 
-**LiveWire Extended** (version 1.0.0, `batman_LiveWireExtended`) est un module facultatif dans le même objet Workshop. Il raccorde des bâtiments entiers, ajoute des bornes électriques extérieures et des tableaux électriques où chaque appareil a son propre disjoncteur. Voir [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended).
+**LiveWire Extended** (version 2.0.1, `batman_LiveWireExtended`) est un module facultatif dans le même objet Workshop. Il raccorde des bâtiments entiers, ajoute des bornes électriques extérieures et des tableaux électriques où chaque appareil a son propre disjoncteur. Voir [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended).
 
-**LiveWire - Viewpoint models** (version 2.0.0, `batman_LiveWireViewpoint`) est un autre mod facultatif du même objet Workshop. Il ajoute des modèles 3D des équipements, ainsi que de la borne électrique et des tableaux électriques de LiveWire Extended, pour Project Viewpoint ; il ne fait rien sans Project Viewpoint.
+**LiveWire - Viewpoint models** (version 2.0.1, `batman_LiveWireViewpoint`) est un autre mod facultatif du même objet Workshop. Il ajoute des modèles 3D des équipements, ainsi que de la borne électrique et des tableaux électriques de LiveWire Extended, pour Project Viewpoint ; il ne fait rien sans Project Viewpoint.
 
 Pour commencer : [Premiers pas](https://github.com/cyberbobjr/LiveWire/wiki/FR-01-premiers-pas).
 
@@ -34,6 +34,7 @@ Pour commencer : [Premiers pas](https://github.com/cyberbobjr/LiveWire/wiki/FR-0
 - [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur) : serveurs dédiés et règles du multijoueur.
 - [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/FR-13-faq) : questions fréquentes.
 - [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended) : le module facultatif : bâtiments entiers, bornes extérieures et tableaux électriques.
+- [Développeurs](https://github.com/cyberbobjr/LiveWire/wiki/FR-15-developpeurs) : l'API de LiveWire pour les auteurs de mods, son fonctionnement et des exemples.
 
 ---
 
