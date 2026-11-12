@@ -2,17 +2,17 @@
 
 # Équipements
 
-![Tous les équipements Live Wire et leurs chiffres](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/diagrams/equipment_fr.png)
+![Tous les équipements LiveWire et leurs chiffres](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/diagrams/equipment_fr.png)
 
-Chaque recette donne un meuble posable `Base.Mov_LiveWire_*`. On le pose, le tourne et le ramasse avec le curseur de meuble vanilla (fantôme, 4 orientations, 2 pour les objets muraux). La tuile exige un tournevis et le niveau d'Électricité ci-dessous, y compris pour la ramasser. Un appareil ramassé garde son état.
+Chaque équipement est une vraie tuile du mod, posée comme un meuble vanilla. Chaque recette d'équipement donne un meuble posable `Base.Mov_LiveWire_*`. Les pièces et kits (cellules solaires, kits de couplage, kits d'insonorisation, etc.) sont des objets séparés.
 
 ## Tableau des équipements
 
-| Équipement | Rôle | Pose | Niveau d'Électricité |
+| Équipement | Rôle | Pose | Niveau pour brancher |
 |---|---|---|---|
-| Panneau photovoltaïque | Source, 100 W | Dehors, ciel dégagé ; toit plat possible | 3 |
-| Éolienne | Source, 400 W ; les pales tournent avec le vent | Dehors ; +15 % de vent par étage jusqu'au 3e | 2 |
-| Roue à aubes | Source, 120 W jour et nuit | Rez-de-chaussée, au bord d'une rivière | 2 |
+| Panneau photovoltaïque | Source, 100 W | Dehors, sous ciel dégagé | 3 |
+| Éolienne | Source, 400 W ; les pales tournent avec le vent | Dehors ; le vent est 15 % plus fort par étage, jusqu'au 3e | 2 |
+| Roue à aubes | Source, 120 W jour et nuit ; la roue tourne avec la rivière | Rez-de-chaussée, au bord d'une rivière | 2 |
 | Onduleur | Cœur du réseau, 1 500 W | Toute case de sol, intérieur compris | 3 |
 | Armoire onduleur | Cœur du réseau, 4 500 W, 60 W à vide ; fabriquée à partir d'un onduleur | Toute case de sol, intérieur compris | 3 |
 | Powerbank | Stockage, 4 batteries comptées ; s'ouvre comme une caisse (capacité 50) | Partout ; ramassée seulement vide | 2 |
@@ -20,20 +20,11 @@ Chaque recette donne un meuble posable `Base.Mov_LiveWire_*`. On le pose, le tou
 | Alarme de batterie faible | Alerte, facultatif | Sur un mur | 2 |
 | Pompe à eau | Alimente les points d'eau de la maison depuis des barils, 250 W pendant le pompage | N'importe où, à côté de ses barils | 3 |
 
-## Règles de pose
+La dernière colonne donne le niveau nécessaire pour brancher l'équipement à un onduleur. Un onduleur demande en plus le niveau 3 pour son premier branchement, qui le met en service. La pose ne demande aucun niveau.
 
-- Panneau et éolienne : à l'extérieur, sous ciel ouvert.
-- Roue à aubes : berge d'une rivière, rez-de-chaussée, à côté de l'eau de la rivière (lacs et étangs refusés).
-- Pompe à eau : n'importe où ; ses barils doivent être sur les 8 cases autour d'elle (voir [Pompe à eau](https://github.com/cyberbobjr/LiveWire/wiki/FR-07-pompe-a-eau)).
-- Une case refusée affiche la raison en rouge dans le panneau du curseur.
+La fabrication demande davantage : le kit de roue à aubes exige le niveau 4 d'Électricité, et les autres kits demandent de 1 à 3 (voir [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes)).
 
-## Voyants
-
-- Onduleur et armoire onduleur : écran allumé en marche, voyant rouge en cas de défaut.
-- Sources et powerbank : voyant vert « connecté ».
-- Disjoncteur : lampe rouge quand il a sauté.
-- Alarme : gyrophare allumé pendant la sonnerie.
-- Pompe à eau : voyant bleu lorsqu'elle est alimentée, même au repos.
+Le mod facultatif Viewpoint affiche des modèles 3D de ces équipements (voir [Accueil](https://github.com/cyberbobjr/LiveWire/wiki/FR-Home)).
 
 ## Batteries
 
@@ -50,25 +41,45 @@ Capacité effective = nominale × (0,4 + 0,6 × état/100) × BatteryCapacityMul
 
 ![La powerbank ouverte comme une caisse](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot3.png)
 
-## Ramasser et tourner
+## Pièces
 
-- Ramasser l'onduleur déconnecte tout son réseau ; le tourner conserve les liens.
-- Ramasser une source conserve son état ; reposée, elle est « Non raccordé ».
-- La powerbank ne se ramasse que vide. Si elle en porte une autre, retirez celle
-  du dessus avant de déplacer, tourner ou démonter celle du dessous.
+- Les **cellules solaires** (`LiveWire.SolarCell`) se fabriquent avec 5 × Pièces électroniques et de l'aluminium, au niveau 3 d'Électricité, avec un tournevis et une pince. Une calculatrice démontée avec la recette vanilla « Démonter un appareil électronique simple » donne aussi une cellule solaire.
+- Le **kit de panneau solaire** demande 10 cellules solaires. Voir [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) pour tous les kits.
+- Les **pales et le mât d'éolienne** n'exigent aucun niveau d'Électricité. Les pales se fabriquent avec un tournevis, des cisailles à tôle et un marteau ; le mât avec un tournevis, un marteau et une clé à tuyau. Les deux entrent dans le kit d'éolienne.
+- La **batterie stationnaire** (`LiveWire.DeepCycleBattery`) se fabrique au niveau 3 d'Électricité avec un tournevis et une pince, à partir de deux batteries de voiture, de fil électrique et de ferraille.
 
 ## Superposer deux powerbanks
 
-Utilisez le curseur de pose de meubles pour poser une seconde powerbank sur la
-même case que la première : le fantôme doit apparaître au-dessus. Deux banques
-au maximum par pile, soit huit emplacements de batteries (quatre par banque).
+Utilisez le curseur de pose de meubles pour poser une seconde powerbank sur la même case que la première : le fantôme apparaît au-dessus. Deux banques au maximum par pile, soit huit emplacements de batteries (quatre par banque).
 
-Chaque banque possède son propre conteneur et doit être raccordée à l'onduleur.
-Le bouton **Banque 1/2** ou **Banque 2/2** du LCD passe de celle du bas à celle du
-haut et sélectionne son conteneur dans la fenêtre de butin. Le panneau de
-raccordement indique aussi le numéro de banque. Les batteries ne sont ni fusionnées
-ni copiées ; une nouvelle banque ne contient pas de batteries gratuites.
+Chaque banque possède son propre conteneur et son propre branchement à l'onduleur. Le bouton **Banque 1/2** ou **Banque 2/2** du LCD passe de la banque du bas à celle du haut et sélectionne son conteneur de butin. La liste des raccordements indique aussi le numéro de banque. Superposer ne crée ni batteries ni énergie. Pour déplacer ou ramasser la banque du bas, videz et ramassez d'abord celle du dessus.
+
+## Voyants
+
+- Onduleur et armoire onduleur : écran allumé en marche, voyant rouge en cas de défaut.
+- Sources et powerbank : voyant vert « connecté ».
+- Disjoncteur : vert quand la distribution est alimentée, rouge quand il a sauté. Un voyant vert ne prouve pas que le circuit est sûr à isoler pour un entretien.
+- Alarme : gyrophare allumé pendant la sonnerie.
+- Pompe à eau : voyant bleu lorsqu'elle est alimentée, même au repos.
+
+## Règles de pose
+
+- Poser, tourner et ramasser avec le curseur de meuble vanilla (fantôme, 4 orientations, 2 pour les objets muraux).
+- Poser, tourner et ramasser demandent un **tournevis**, sans niveau d'Électricité.
+- Brancher un équipement à un onduleur est expliqué dans [Raccordement](https://github.com/cyberbobjr/LiveWire/wiki/FR-03-raccordement).
+- Un appareil ramassé garde son état.
+- Tourner un appareil vers une autre orientation garde le même appareil et ses liens. Ramassé ensuite, il revient comme son propre objet, avec son état.
+- Panneau et éolienne : à l'extérieur, sous ciel ouvert.
+- Roue à aubes : berge d'une rivière, rez-de-chaussée, à côté de l'eau de la rivière. Lacs, étangs et piscines sont refusés.
+- Pompe à eau : n'importe où ; ses barils doivent être sur les 8 cases autour d'elle (voir [Pompe à eau](https://github.com/cyberbobjr/LiveWire/wiki/FR-07-pompe-a-eau)).
+- Une case refusée affiche la raison en rouge dans le panneau du curseur.
+
+## Démontage
+
+Chaque équipement, le kit de couplage, le kit d'insonorisation, les pales et le mât d'éolienne, et la batterie stationnaire ont une recette de démontage dans le menu de fabrication. Elle demande un tournevis (certaines recettes demandent aussi un marteau ou une clé à tuyau) et aucun niveau d'Électricité. On récupère des pièces métalliques, et des pièces électroniques selon l'état de l'objet : un équipement usé en rend moins. Un kit d'insonorisation ou de couplage posé sur un onduleur revient en entier.
+
+Les cellules solaires ne se démontent pas.
 
 ## Voir aussi
 
-[Raccordement](https://github.com/cyberbobjr/LiveWire/wiki/FR-03-raccordement) · [Équipements optionnels](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels) · [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) · [Compétence Électricité et entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien)
+[Raccordement](https://github.com/cyberbobjr/LiveWire/wiki/FR-03-raccordement) · [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) · [Équipements optionnels](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels) · [Compétence Électricité et entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien) · [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended)

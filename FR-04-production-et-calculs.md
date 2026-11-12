@@ -4,13 +4,15 @@
 
 Les exemples solaires supposent des panneaux propres, déneigés et orientés au sud. Orientation, saleté et météo modifient le résultat réel.
 
-Le serveur calcule tout toutes les 10 minutes de jeu, joueurs présents ou non (option SimulateUnloaded, activée par défaut). Cette page détaille le modèle.
+Le serveur calcule tout toutes les 10 minutes de jeu, joueurs présents ou non (option SimulateUnloaded, activée par défaut). Les valeurs ci-dessous sont des valeurs de départ pour l'équilibrage.
 
 ![Trois graphiques : journée solaire, courbe de l'éolienne, énergie par jour face à une maison type](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/diagrams/production_fr.png)
 
+*Journée solaire, courbe de l'éolienne et énergie par jour face à une maison type.*
+
 ## Puissance d'une source
 
-P = nominale × facteur de source × facteur d'état × rendement de pose × multiplicateur sandbox
+P = nominale × facteur de source × facteur d'état × rendement d'installation × multiplicateur sandbox
 
 Chaque source lisse sa sortie (réponse sur 30 minutes de jeu) : un nuage de passage ne fait pas clignoter la maison.
 
@@ -26,23 +28,23 @@ Facteur d'état = 0,5 + 0,5 × état/100.
 | 25 | 0,625 |
 | 0 | 0,500 |
 
-### Rendement de pose
+### Rendement d'installation
 
-Il dépend du niveau d'Électricité de l'installateur au moment de la pose.
+Il est fixé au premier branchement de l'équipement à un onduleur, d'après le niveau d'Électricité de celui qui le branche.
 
 | Niveau | Rendement |
 |---|---|
-| 3 à 6 | 0,85 |
+| 0 à 6 | 0,85 |
 | 7 à 8 | 0,95 |
 | 9 à 10 | 1,0 |
 
 ## Solaire (100 W)
 
-Courbe en sinus entre l'aube et le crépuscule de la saison. Les nuages laissent 20 % en ciel couvert (facteur × (1 − 0,8 × nuages)). La neige se dépose sur le panneau pendant une chute de neige et fond au-dessus de 0 °C (action « Déneiger »). Environ 0,94 kWh par jour d'été et 0,60 kWh en hiver (panneau neuf, ciel dégagé).
+Courbe en sinus entre l'aube et le crépuscule de la saison. Les nuages laissent 20 % en ciel couvert (facteur × (1 − 0,8 × nuages)). La neige se dépose sur le panneau pendant une chute de neige et fond au-dessus de 0 °C (l'action « Déneiger » l'enlève à la main). Environ 0,93 kWh par jour d'été et 0,60 kWh en hiver (panneau neuf, ciel dégagé), avant rendement d'installation. Avec le rendement habituel de 0,85 (niveau 3 à 6 d'Électricité), cela fait environ 0,79 kWh et 0,51 kWh. La journée dure environ 14,6 heures au solstice d'été et 9,4 heures au solstice d'hiver (latitude du jeu : 38).
 
 ## Éolien (400 W)
 
-0 sous 10 km/h ; (v / 30)³ entre 10 et 30 km/h ; 100 % de 30 à 85 km/h ; 0 au-dessus de 85 km/h (frein automatique). Le vent gagne 15 % par étage, jusqu'au 3e.
+0 sous 10 km/h ; (v / 30)³ entre 10 et 30 km/h ; 100 % de 30 à 85 km/h ; 0 au-dessus de 85 km/h (frein automatique). Le vent est 15 % plus fort par étage, jusqu'au 3e.
 
 | Vent (km/h) | Part de la puissance nominale | Puissance |
 |---|---|---|
@@ -58,7 +60,7 @@ Courbe en sinus entre l'aube et le crépuscule de la saison. Les nuages laissent
 
 ## Roue à aubes (120 W)
 
-Jour et nuit, environ 2,9 kWh par jour. Rivières seulement (le moteur ne sait pas distinguer le courant d'un lac).
+Jour et nuit, environ 2,9 kWh par jour. Rivières seulement (le moteur ne sait pas distinguer le courant d'un lac). La roue tourne avec la rivière, plus vite au printemps et plus lentement en été.
 
 | Saison | Coefficient | Puissance | kWh/jour |
 |---|---|---|---|
@@ -67,18 +69,28 @@ Jour et nuit, environ 2,9 kWh par jour. Rivières seulement (le moteur ne sait p
 | Automne | × 1,0 | 120 W | environ 2,9 |
 | Hiver | × 1,0 | 120 W | environ 2,9 |
 
-(Valeurs nominales, avant état et rendement de pose.)
+(Valeurs nominales, avant état et rendement d'installation.)
 
 ## Charge des batteries
 
 - Surplus × 0,90 (rendement de charge).
 - Autodécharge : 0,2 % par jour.
 - Batterie pleine : la production en trop est perdue (affichée « Production perdue »).
-- La consommation des appareils dépend de l'option `ConsumptionProfile` (ci-dessous).
+- Capacité effective = nominale × (0,4 + 0,6 × état/100) × BatteryCapacityMultiplier.
+
+### Réseau public
+
+L'option sandbox `GridCharging` est activée par défaut. Tant que le réseau public fonctionne, un onduleur installé dans une pièce d'un bâtiment peut tirer du secteur jusqu'à un cinquième de sa puissance nominale (300 W pour un onduleur, 900 W pour une armoire onduleur). Ce courant couvre d'abord ce que les sources ne fournissent pas, puis recharge les batteries. Il n'est tiré que si besoin, donc rien n'est perdu. Le réseau s'arrête quand la coupure de courant vanilla du jeu prend effet.
+
+Un onduleur cassé ne recharge ni depuis le réseau ni depuis les sources. Un onduleur éteint laisse ses sources recharger les batteries.
+
+![Page 3 du LCD de l'onduleur avec la ligne Réseau public](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/inverter-public-grid-fr.png)
+
+*Écran de l'onduleur, page 3 : le réseau public apparaît comme une source, à côté du panneau solaire.*
 
 ## Ordre d'alimentation de l'onduleur
 
-L'onduleur couvre d'abord la demande avec la production du moment (× rendement), puis avec les batteries. Il ne peut redémarrer que si la production couvre la demande ou si les batteries contiennent plus de 2 % de leur capacité. La limite de 1 500 W s'applique à la demande de la maison, pas à la production.
+L'onduleur couvre d'abord la demande avec la production du moment (× rendement), puis avec le réseau public tant qu'il fonctionne (option `GridCharging`), puis avec les batteries. Il ne peut redémarrer que si la production (réseau compris) couvre la demande, ou si les batteries contiennent plus de 2 % de leur capacité. La consommation des appareils dépend de l'option `ConsumptionProfile` (ci-dessous).
 
 ## Consommation des appareils
 
@@ -101,25 +113,25 @@ L'option sandbox **`ConsumptionProfile`** (« Profil de consommation ») fixe la
 | Appareil au gaz (commandes seulement) et appareils ajoutés par d'autres mods | valeur du jeu | valeur du jeu | valeur du jeu | moitié |
 
 - **Valeurs du jeu** : celles du moteur, utilisées par le générateur vanilla (1 unité de puissance du moteur par heure = 1 000 W). Une base coûte donc autant sur un onduleur que sur un générateur vanilla. Elles sont très basses pour les lumières, les télévisions et les cuisinières. Le lave-linge + sèche-linge superposé vanilla est au contraire étrangement élevé (0,9 par moitié au lieu de 0,09).
-- **Réaliste 1993** : consommations courantes d'un foyer de l'époque. Ampoules à incandescence de 60 W, téléviseur cathodique de 63 cm, frigo-congélateur des années 90 (environ 1 100 kWh par an), cuisinière et sèche-linge électriques en 240 V.
+- **Réaliste 1993** : consommations courantes d'un foyer de l'époque. Ampoules à incandescence de 60 W, téléviseur cathodique, frigo-congélateur des années 90 (environ 1 100 kWh par an), cuisinière et sèche-linge électriques en 240 V.
 - **Ultra-réaliste 1993** : appareils plus anciens et plus gourmands. Plafonniers de 100 W, grand téléviseur cathodique, frigo des années 80, cuisinière et sèche-linge à pleine puissance.
 - **Confort** : la moitié des valeurs du jeu, avec le lave-linge + sèche-linge superposé corrigé.
 - `PowerScale` multiplie le résultat du profil (1 = aucun changement). L'onduleur consomme toujours 20 W à vide.
-- Un appareil de deux cases avec un frigo ou un congélateur sur chacune (grands frigos de magasin) compte deux fois, comme avec un générateur vanilla : c'est un appareil plus gros.
+- Un appareil de plusieurs cases (grands frigos de magasin, cuisinières larges) compte une seule fois, sur sa première case : les autres cases du même meuble ne consomment rien.
 - Le profil peut changer en cours de partie : la demande suit à la mesure suivante.
 
 ### Ce que changent les profils réalistes
 
-La limite de l'onduleur reste **1 500 W** (4 500 W pour l'armoire onduleur ; les [onduleurs couplés](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels) s'additionnent), dans l'ordre de grandeur des onduleurs autonomes des années 90. Avec les profils 1993 :
+La limite de l'onduleur reste **1 500 W** (4 500 W pour l'armoire onduleur ; les [onduleurs couplés](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels#onduleurs-en-parallèle-couplage) s'additionnent), dans l'ordre de grandeur des onduleurs autonomes des années 90. Avec les profils 1993 :
 
 - Une cuisinière électrique (2 000 ou 3 000 W) ou un sèche-linge fait disjoncter un onduleur seul. Cuisinez au gaz, au poêle à bois ou au feu de camp, ou couplez des onduleurs. Un disjoncteur protège l'onduleur.
 - Les lumières deviennent la principale charge de nuit : éteignez les pièces vides.
 
 ## Exemple de dimensionnement
 
-Journée de référence : un frigo-congélateur toute la journée, 10 lumières pendant 6 heures, la télévision pendant 3 heures, plus l'onduleur à vide (20 W). Lumières et télévision servent la nuit. Une nuit d'hiver dure 14 heures.
+Journée de référence : un frigo-congélateur toute la journée, 10 lumières pendant 6 heures, la télévision pendant 3 heures, plus l'onduleur à vide (20 W). Lumières et télévision servent la nuit. Une nuit d'hiver dure 14 heures. La demande du soir exclut la consommation à vide de l'onduleur (20 W) ; l'énergie par jour et la nuit d'hiver l'incluent. Les batteries pour la nuit sont l'énergie de la nuit d'hiver divisée par la capacité nominale d'une batterie neuve, arrondie au-dessus, sans pertes de charge.
 
-| Profil | Demande le soir | Énergie par jour | Nuit d'hiver | Batteries pour la nuit |
+| Profil | Demande le soir (hors à vide) | Énergie par jour | Nuit d'hiver | Batteries pour la nuit |
 |---|---|---|---|---|
 | Ultra-réaliste 1993 | 1 300 W | 11,2 kWh | 9,2 kWh | environ 16 batteries de voiture ou 7 stationnaires |
 | Réaliste 1993 | 810 W | 7,4 kWh | 5,9 kWh | environ 10 batteries de voiture ou 4 stationnaires |
@@ -128,14 +140,18 @@ Journée de référence : un frigo-congélateur toute la journée, 10 lumières 
 
 (Batterie de voiture standard : 0,6 kWh ; batterie stationnaire : 1,5 kWh ; batteries neuves en parfait état.)
 
-Production d'hiver des sources : panneau solaire environ 0,6 kWh/jour, roue à aubes environ 2,9 kWh/jour, éolienne environ 0,7 kWh/jour avec un vent moyen de 25 km/h.
+Production des sources par jour, pour des équipements neufs, ciel dégagé, rendement d'installation de 0,85 (niveau 3 à 6 d'Électricité) et un vent stable de 25 km/h au niveau du sol (58 % de 400 W = 231 W, soit 196 W après rendement) :
 
-| Installation | Été (kWh/jour) | Hiver (kWh/jour) | Suffisant pour |
+- panneau solaire : environ 0,79 kWh en été et 0,51 kWh en hiver ;
+- roue à aubes : environ 2,0 kWh en été (96 W) et 2,4 kWh en automne ou en hiver (120 W) ;
+- éolienne : environ 4,7 kWh, les mêmes dans les deux saisons. Le vent réel varie, et une éolienne ne produit rien sous 10 km/h ni au-dessus de 85 km/h : le rendement réel diffère de ce chiffre à vent stable.
+
+| Installation | Été (kWh/jour) | Hiver (kWh/jour) | Suffisant pour (à comparer à l'énergie par jour ci-dessus) |
 |---|---|---|---|
-| 4 panneaux | 3,8 | 2,4 | Confort |
-| 6 panneaux + 1 éolienne | 6,3 | 4,3 | Valeurs du jeu |
-| 1 roue à aubes + 8 panneaux | 9,8 | 7,7 | Réaliste 1993 |
-| 2 roues à aubes + 9 panneaux | 13,1 | 11,2 | Ultra-réaliste 1993 (tout juste) |
+| 4 panneaux | 3,2 | 2,0 | Confort en été, juste en dessous en hiver (2,1 nécessaires) |
+| 6 panneaux + 1 éolienne | 9,5 | 7,8 | Réaliste 1993 dans les deux saisons |
+| 1 roue à aubes + 8 panneaux | 8,3 | 6,5 | Réaliste 1993 en été, Valeurs du jeu en hiver |
+| 2 roues à aubes + 9 panneaux | 11,0 | 9,5 | Réaliste 1993 dans les deux saisons ; Ultra-réaliste 1993 juste en dessous en été (11,2 nécessaires) |
 
 ## Combien de panneaux ?
 
@@ -143,16 +159,12 @@ Il n'y a pas de limite : les productions s'additionnent (100 W nominaux chacun).
 
 ## Orientation et entretien des panneaux
 
-L'orientation visible de la tuile compte : sud 100 %, est et ouest 85 % avec un
-décalage de production de deux heures, nord 55 %. L'inspection indique orientation,
-saleté et neige. La saleté réduit la production, s'accumule plus vite en automne
-et diminue sous la pluie. Nettoyer demande un chiffon conservé et 0,5 L d'eau ;
-le nettoyage retire saleté et neige. La suie des incendies n'est pas modélisée.
+Avec l'option sandbox `SolarOrientation` activée (par défaut), le sud donne 100 %, l'est et l'ouest 85 % (avec un pic de production plus tôt ou plus tard), et le nord 55 %. L'inspection d'un panneau indique son orientation, sa saleté et sa neige. L'option `SolarDirt` ajoute une lente accumulation de poussière (plus rapide en automne) ; la pluie aide à la nettoyer.
 
-Le frein conserve ses commandes existantes et arrête la production de l'éolienne.
-Le voyant clignote lorsque le frein est serré ; le journal avertit une fois par
-épisode orageux si une éolienne tourne librement.
+Deux actions nettoient un panneau. **Nettoyer le panneau** utilise un chiffon et 0,5 L d'eau, et retire la saleté et la neige. **Déneiger** retire seulement la neige.
+
+Une éolienne freinée a un voyant de connexion qui clignote.
 
 ## Voir aussi
 
-[Équipements](https://github.com/cyberbobjr/LiveWire/wiki/FR-02-equipements) · [Compétence Électricité et entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien) · [Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox) · [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur)
+[Équipements](https://github.com/cyberbobjr/LiveWire/wiki/FR-02-equipements) · [Compétence Électricité et entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien) · [Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox) · [Équipements optionnels](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels)

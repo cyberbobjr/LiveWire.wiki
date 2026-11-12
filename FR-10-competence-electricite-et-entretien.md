@@ -12,19 +12,20 @@
 | Onduleur, armoire onduleur | −1 tous les 5 jours en marche | Charge > 80 % : usure × 2 ; chaque disjonction sans disjoncteur : −3 ; insonorisé : × 1,25 |
 | Disjoncteur | −1 tous les 15 jours | aucun |
 | Powerbank, alarme | −1 tous les 30 jours | aucun |
+| Pompe à eau | −1 tous les 10 jours de pompage (elle ne s'use que pendant qu'elle tourne) | aucun |
 | Batterie | 100 / durée de vie en cycles par cycle complet | Décharge sous 20 % : usure doublée ; autodécharge 0,2 % par jour |
 
 ## Réparation, remise à neuf, reconditionnement
 
 | Action | Niveau | Coût | Effet |
 |---|---|---|---|
-| Réparer (Repair) | selon l'appareil | 1 déchets électroniques + 1 fil électrique | Gain de 5 + niveau d'Électricité en points d'état (jusqu'à 90). Échec : max(5, 40 − 5 × niveau) %, divisé par deux dès le niveau 8 ; pièces perdues en cas d'échec |
-| Remise à neuf (Overhaul) | 3 | 4 déchets électroniques + 2 fils électriques | Retour à 100 |
-| Reconditionner une batterie | 4, ou 6 si morte | Tournevis conservé, 1 déchet électronique + 1 fil + 0,5 L d'eau | +15 d'état, plafond 80, quatre réparations au maximum ; cycles et énergie conservés, une batterie morte revient vide |
+| Réparer (Repair) | selon l'appareil | 1 × Pièces électroniques + 1 fil électrique | Gain de 5 + niveau d'Électricité en points d'état (jusqu'à 90). Échec : max(5, 40 − 5 × niveau) %, divisé par deux dès le niveau 8 ; pièces perdues en cas d'échec |
+| Remise à neuf (Overhaul) | 3 | 4 × Pièces électroniques + 2 fils électriques | Retour à 100 |
+| Reconditionner une batterie | 4, ou 6 si morte | Tournevis conservé, 1 × Pièces électroniques + 1 fil + 0,5 L d'eau | +15 d'état, plafond 80, quatre réparations au maximum ; cycles et énergie conservés, une batterie morte revient vide |
 
 ## Testeur de tension
 
-`LiveWire.VoltageTester` : clic droit sur une case, « Live Wire », « Mesurer ».
+`LiveWire.VoltageTester` : clic droit sur une case, « LiveWire », « Mesurer ».
 
 | Niveau | Lecture |
 |---|---|
@@ -40,13 +41,15 @@
 | 0 | Lire un testeur : alimenté ou non | aucun |
 | 1 | Testeur de tension | Lecture détaillée de la case |
 | 2 | Powerbank, alarme de batterie faible, kit d'insonorisation, générateur de secours | Usure des batteries −5 % |
-| 3 | Panneaux photovoltaïques, disjoncteur, onduleur, armoire onduleur, assemblage de l’éolienne, batterie stationnaire, pompe à eau, couplage d'onduleurs, cellules à partir de déchets, ordinateur de gestion (avec délestage), remise à neuf | Rendement de pose 0,85 |
+| 3 | Panneaux photovoltaïques, disjoncteur, onduleur, armoire onduleur, assemblage de l’éolienne, batterie stationnaire, pompe à eau, couplage d'onduleurs, cellules à partir de déchets, ordinateur de gestion (avec délestage), remise à neuf | aucun |
 | 4 | Reconditionner une batterie, fabrication de la roue à aubes | Lecture de l'autonomie |
 | 5 | aucun | aucun |
 | 6 | aucun | Usure des batteries −10 % |
-| 7 | aucun | Rendement de pose 0,95 |
+| 7 | aucun | Rendement d'installation 0,95 |
 | 8 | aucun | Échec de réparation divisé par deux |
-| 9-10 | aucun | Rendement de pose 1,0 ; usure des appareils −25 % |
+| 9-10 | aucun | Rendement d'installation 1,0 ; usure des appareils −25 % |
+
+Le rendement d'installation vaut 0,85 du niveau 0 au niveau 6, 0,95 aux niveaux 7 et 8, et 1,0 aux niveaux 9 et 10.
 
 ## Expérience
 
@@ -55,17 +58,22 @@ Toujours attribuée par le serveur.
 | Action | Expérience |
 |---|---|
 | Recettes du mod | voir [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) |
-| Poser une source | 10 (panneau), 20 (éolienne, roue à aubes) |
-| Poser un onduleur | 25 |
-| Connecter une source ou une batterie | 3 |
+| Premier branchement d'une source (une fois) | 10 (panneau), 20 (éolienne, roue à aubes) |
+| Premier branchement d'une pompe à eau (une fois) | 20 |
+| Premier branchement d'une powerbank, d'un disjoncteur ou d'une alarme de batterie faible (une fois chacun) | 5 |
+| Mise en service d'un onduleur (premier branchement, une fois) | 25 |
+| Mise en service d'une armoire onduleur (une fois) | 35 |
+| Brancher un générateur ou un ordinateur vanilla | 3 (plus l'XP de l'onduleur si ce branchement le met en service) |
+| Coupler deux onduleurs | 5 (plus l'XP de l'onduleur si due) |
 | Inspecter un appareil | 2 (une fois par appareil et par jour) |
-| Mesurer au testeur | 1 (une fois par case et par heure) |
+| Nettoyer le panneau | 2 (une fois par appareil et par 24 heures) |
+| Mesurer au testeur | 1 par case ; une case rapporte de nouveau de l'XP après une heure ; 5 gains au maximum par joueur sur une heure glissante |
 | Réparer | 5 + 1 par point, maximum 15 |
 | Reconditionner une batterie | 8 |
 | Réarmer après avoir réglé une surcharge | 5 (une fois par heure) |
 | Insonoriser l'onduleur | 3 |
 
-L'option XPMultiplier ajuste l'expérience donnée, et SkillGates = false supprime les niveaux requis ([Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox)).
+L'option XPMultiplier ajuste l'expérience donnée, et SkillGates = false supprime les niveaux requis pour brancher ou mettre en service ([Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox)).
 
 ## Test des batteries et entretien
 
@@ -74,7 +82,7 @@ charge ; le niveau 3 ajoute énergie, capacité et état ; le niveau 5 ajoute cy
 durée de vie estimée et réparations. Charge, état et cycles restent distincts.
 
 Le reconditionnement existant répare aussi une batterie morte : niveau 4 pour une
-batterie usée, 6 si morte, tournevis, un déchet électronique, un fil électrique et
+batterie usée, 6 si morte, tournevis, 1 × Pièces électroniques, un fil électrique et
 0,5 L d'eau. Gain de 15 points d'état, plafond 80, quatre réparations au maximum.
 La même batterie conserve ses cycles et son énergie ; une batterie morte reste
 vide après réparation. La précision inférieure à une graduation native est
@@ -84,16 +92,16 @@ L'option de froid réduit la capacité accessible des banques extérieures : 20 
 0 °C, 40 % à −15 °C. L'énergie immobilisée redevient accessible au dégel. Le froid
 est désactivé par défaut. Le risque électrique est activé par défaut ; règles détaillées ci-dessous.
 
-Un équipement mort et vide peut être démonté au niveau 3 avec un tournevis. Il est
-retiré une seule fois et rend quelques pièces ; les batteries doivent être retirées
-de la banque avant ce démontage.
+Un équipement hors d'usage n'est pas perdu : ramassez-le (tournevis) et démontez-le
+depuis le menu d'artisanat ; ses pièces électroniques dépendent de son état
+([Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes)).
 
-Éoliennes et roues à aubes : pose/ramassage au niveau 2 ; fabrication aux niveaux 3 et 4 respectivement. Les pales et le mât se fabriquent sans niveau électrique.
+Éoliennes et roues à aubes : branchement au niveau 2 ; fabrication aux niveaux 3 et 4 respectivement. Pose et ramassage au tournevis, sans niveau. Les pales et le mât se fabriquent sans niveau électrique, mais avec un tournevis. Depuis la 2.0.0, le tournevis est aussi requis pour fabriquer les cellules solaires à partir de déchets, la batterie stationnaire et le kit d'insonorisation (voir [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes)).
 
 ## Sécurité électrique et expérience
 
 L'option **Risque sous tension** est activée par défaut. Lorsqu'elle est active,
-raccorder, débrancher, réparer ou démonter pour pièces un équipement raccordé
+raccorder, débrancher ou réparer un équipement raccordé
 peut provoquer une décharge. Un seul tirage est effectué à la fin de chaque
 intervention autorisée, avant consommation des matériaux.
 
@@ -135,14 +143,11 @@ Une action refusée ou interrompue par un choc ne donne pas d'XP de réparation.
 
 ## Tester l'usure en debug
 
-En solo `-debug`, ou en administrateur MP : clic droit sur l'appareil → Live Wire
+En solo `-debug`, ou en administrateur MP : clic droit sur l'appareil → LiveWire
 → son nom → **Debug : cet équipement**. Retirez 10 points d'état, fixez 50 % ou
-10 %, mettez hors service (0 %) ou restaurez à 100 %. Fonctionne même sans câble.
+10 %, mettez hors service (0 %) ou restaurez à 100 %.
 Cela concerne l'équipement sélectionné, pas directement les batteries à l'intérieur,
 et ne donne pas d'XP. Un onduleur cassé restauré reste éteint.
-
-Une partie qui avait déjà enregistré le risque électrique sur « désactivé » garde
-ce choix : activez **Risque sous tension** dans ses options sandbox si nécessaire.
 
 ## Voir aussi
 

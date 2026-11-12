@@ -2,19 +2,17 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/preview.png" width="256"></p>
 
-# Live Wire
+# LiveWire
 
-![Live Wire](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot4.png)
+![LiveWire](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot4.png)
 
-Live Wire est un mod pour Project Zomboid **Build 42.21** (ID du mod `batman_LiveWire`, [objet Workshop 3821807453](https://steamcommunity.com/sharedfiles/filedetails/?id=3821807453)). Il ajoute panneaux solaires, éoliennes et roues à aubes, batteries rangées dans une powerbank, un onduleur qui alimente la maison et une pompe à eau qui alimente les robinets depuis des barils. La compétence Électricité devient un métier.
+**LiveWire** (version 2.0.0, ID du mod `batman_LiveWire`, [objet Workshop 3821807453](https://steamcommunity.com/sharedfiles/filedetails/?id=3821807453)) est un mod pour Project Zomboid **Build 42.21** (il fonctionne aussi en Build 42.22). Il ajoute panneaux photovoltaïques, éoliennes et roues à aubes, batteries rangées dans une powerbank, un onduleur qui alimente la maison et une pompe à eau qui alimente les robinets depuis des barils. La compétence Électricité devient un métier.
+
+**LiveWire Extended** (version 1.0.0, `batman_LiveWireExtended`) est un module facultatif dans le même objet Workshop. Il raccorde des bâtiments entiers, ajoute des bornes électriques extérieures et des tableaux électriques où chaque appareil a son propre disjoncteur. Voir [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended).
+
+**LiveWire - Viewpoint models** (version 2.0.0, `batman_LiveWireViewpoint`) est un autre mod facultatif du même objet Workshop. Il ajoute des modèles 3D des équipements, ainsi que de la borne électrique et des tableaux électriques de LiveWire Extended, pour Project Viewpoint ; il ne fait rien sans Project Viewpoint.
 
 Pour commencer : [Premiers pas](https://github.com/cyberbobjr/LiveWire/wiki/FR-01-premiers-pas).
-
-## Version 1.6.0
-
-Une mise à jour mineure importante : commandez l'éclairage et les appareils depuis un véritable tableau électrique, ouvrez le LCD de chaque équipement et gérez ses raccordements dans une fenêtre commune. Empilez deux powerbanks, affichez les consommateurs et les câbles, puis préparez la production grâce aux prévisions sur trois jours et au journal d'événements.
-
-Orientation et saleté des panneaux, test et réparation des batteries, récupération des équipements cassés, risques électriques, recettes révisées et butin élargi donnent davantage de place à la compétence Électricité. Voir le [changelog](https://github.com/cyberbobjr/LiveWire/blob/main/CHANGELOG.md), les [recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) et le [guide d'entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien).
 
 ![Tableau électrique avec circuits éclairage et équipements séparés](https://raw.githubusercontent.com/cyberbobjr/LiveWire/main/docs/images/screenshots/shot6.png)
 
@@ -22,19 +20,20 @@ Orientation et saleté des panneaux, test et réparation des batteries, récupé
 
 ## Pages
 
-- [Premiers pas](https://github.com/cyberbobjr/LiveWire/wiki/FR-01-premiers-pas)
-- [Équipements](https://github.com/cyberbobjr/LiveWire/wiki/FR-02-equipements)
-- [Raccordement](https://github.com/cyberbobjr/LiveWire/wiki/FR-03-raccordement)
-- [Production et calculs](https://github.com/cyberbobjr/LiveWire/wiki/FR-04-production-et-calculs)
-- [Écran et logiciel](https://github.com/cyberbobjr/LiveWire/wiki/FR-05-ecran-et-logiciel)
-- [Équipements optionnels](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels)
-- [Pompe à eau](https://github.com/cyberbobjr/LiveWire/wiki/FR-07-pompe-a-eau)
-- [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes)
-- [Tables de butin](https://github.com/cyberbobjr/LiveWire/wiki/FR-09-tables-de-butin)
-- [Compétence Électricité et entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien)
-- [Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox)
-- [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur)
-- [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/FR-13-faq)
+- [Premiers pas](https://github.com/cyberbobjr/LiveWire/wiki/FR-01-premiers-pas) : première source, premier onduleur et premier raccordement.
+- [Équipements](https://github.com/cyberbobjr/LiveWire/wiki/FR-02-equipements) : chaque équipement, les batteries, la pose, la rotation, le ramassage et le démontage.
+- [Raccordement](https://github.com/cyberbobjr/LiveWire/wiki/FR-03-raccordement) : relier les équipements à un onduleur, coût en fils, portées et fenêtre Raccordements.
+- [Production et calculs](https://github.com/cyberbobjr/LiveWire/wiki/FR-04-production-et-calculs) : ce que produit chaque source et ce que consomment les appareils.
+- [Écran et logiciel](https://github.com/cyberbobjr/LiveWire/wiki/FR-05-ecran-et-logiciel) : LCD de l'onduleur, LiveWire Monitor, bourdonnement, insonorisation et clics directs.
+- [Équipements optionnels](https://github.com/cyberbobjr/LiveWire/wiki/FR-06-equipements-optionnels) : disjoncteur, alarme, générateur de secours, ordinateur de gestion, onduleurs couplés et tableau électrique à deux circuits.
+- [Pompe à eau](https://github.com/cyberbobjr/LiveWire/wiki/FR-07-pompe-a-eau) : des barils d'eau qui alimentent les robinets de la maison.
+- [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) : toutes les recettes de fabrication et de démontage.
+- [Tables de butin](https://github.com/cyberbobjr/LiveWire/wiki/FR-09-tables-de-butin) : où trouver les équipements et les pièces.
+- [Compétence Électricité et entretien](https://github.com/cyberbobjr/LiveWire/wiki/FR-10-competence-electricite-et-entretien) : niveaux de compétence, usure, réparation et nettoyage.
+- [Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox) : toutes les options de LiveWire.
+- [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur) : serveurs dédiés et règles du multijoueur.
+- [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/FR-13-faq) : questions fréquentes.
+- [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended) : le module facultatif : bâtiments entiers, bornes extérieures et tableaux électriques.
 
 ---
 

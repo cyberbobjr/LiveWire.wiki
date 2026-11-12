@@ -1,4 +1,4 @@
-# Live Wire
+# LiveWire
 
 [Home](https://github.com/cyberbobjr/LiveWire/wiki/Home)
 
@@ -19,6 +19,7 @@
 - [Sandbox options](https://github.com/cyberbobjr/LiveWire/wiki/EN-11-sandbox-options)
 - [Multiplayer](https://github.com/cyberbobjr/LiveWire/wiki/EN-12-multiplayer)
 - [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/EN-13-faq)
+- [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/EN-14-livewire-extended)
 
 [Français](https://github.com/cyberbobjr/LiveWire/wiki/FR-Home)
 
@@ -39,6 +40,7 @@
 - [Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox)
 - [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur)
 - [FAQ](https://github.com/cyberbobjr/LiveWire/wiki/FR-13-faq)
+- [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/FR-14-livewire-extended)
 
 [English](https://github.com/cyberbobjr/LiveWire/wiki/EN-Home)
 
