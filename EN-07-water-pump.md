@@ -30,7 +30,7 @@ Barrels of water standing on the ground can run the taps of a whole house. An el
 - **Only water.** A barrel holding anything else (petrol, alcohol...), even mixed with water, is refused. An empty barrel can be connected and is used once it fills up.
 - **Rain water comes out clean.** Rain collected in a barrel is tainted, but a plumbed tap gives clean water, as in vanilla.
 - **Range.** The pump supplies the plumbed fixtures within **15 tiles** of it (sandbox `PumpRange`, 5-30), and up to 3 floors up or down (the same floor range as the inverter's power range).
-- **Invisible relay tanks.** The game only looks for a water source on the floor just above a fixture. The pump therefore places a small invisible 25-litre tank above each fixture in range. Nothing to place by hand.
+- **Invisible relay tanks.** The game only looks for a water source on the floor just above a fixture. The pump therefore places a small invisible tank above each fixture in range: 25 litres by default, 80, 150 or 300 with the sandbox option `PumpTankSize`. The pump stops once the tank is full, so a shower or a bath that needs more water than the tank holds can stop halfway. Nothing to place by hand.
 - **Only plumbed fixtures are filled.** An empty tank is enough to offer **Plumb...**, so the pump only fills the tanks that feed a fixture already plumbed with the pipe wrench. Unplumbed sinks, and those of the neighbouring houses, take no water from your barrels. A fixture you plumb starts receiving water within a game minute.
 - **Flow and power.** 5 litres per game minute per pump, 250 W while pumping. The pump **stops by itself** when the tanks of every plumbed fixture are full: no power used, no sound.
 - **Fixtures that already have water** (a vanilla barrel upstairs, mains water still running, another mod) keep it. The pump does not compete with them.
@@ -42,6 +42,7 @@ Barrels of water standing on the ground can run the taps of a whole house. An el
 - Right-click the pump, then **Show the supplied taps**: a blue circle shows the range, and the supplied fixtures, the connected barrels and the pump are highlighted in blue. Fixtures in range that are not plumbed yet are highlighted in grey: they get no water until you plumb them. **Hide the supplied taps** turns the display off.
 - A **blue light** shows on the pump when it is powered, even idle or without a linked fixture. It turns off without power or with the equipment/main circuit open.
 - The pump menu shows its state: pumping, stopped (every tap full), no power, no water in the barrels, out of order.
+- A plumbed fixture only has water while its pump runs, and the game no longer lists it in the menu while it is empty. Right-click it: the **LiveWire** menu shows the state of the pump that supplies it (**Water from the pump: Stopped: no power**, for example). A fixture that is not plumbed to a pump shows nothing.
 - The management software (Equipment tab) shows the number of pumps in service and their flow in litres per hour.
 
 Click the pump for its **individual LCD**: pump condition, measured water flow in L/h and consumption in W. Reading it moves no water. **Connections** selects this pump's inverter; barrel actions keep their usual menus. See [individual screens and wiring](https://github.com/cyberbobjr/LiveWire/wiki/EN-06-optional-equipment#individual-lcds-and-inverter-selection).
