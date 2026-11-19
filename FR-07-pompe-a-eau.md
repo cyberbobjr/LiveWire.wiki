@@ -67,6 +67,10 @@ Lancez d'abord l'action de debug ou d'administration **Retirer tous les relais d
 
 L'action arrête aussi toutes les pompes, pour qu'aucun réservoir ne revienne. Les réservoirs des zones non chargées sont retirés au prochain chargement de leur zone, tant que le mod est encore installé. Pour réutiliser les pompes sans retirer le mod, lancez l'action de debug **Réactiver les pompes à eau**.
 
+## Avec LiveWater
+
+LiveWater est le mod frère consacré à l'eau : sa propre pompe puise dans un lac, un puits ou un baril et envoie l'eau par des tuyaux jusqu'à la maison et au potager. Quand LiveWater est actif, la recette de la pompe à eau de LiveWire disparaît du menu d'artisanat : une seule pompe à eau est proposée. Les pompes déjà posées ou dans l'inventaire, leurs barils et les appareils qu'elles alimentent continuent de marcher, et se ramassent et se démontent toujours.
+
 ## Voir aussi
 
 [Équipements](https://github.com/cyberbobjr/LiveWire/wiki/FR-02-equipements) - [Raccordement](https://github.com/cyberbobjr/LiveWire/wiki/FR-03-raccordement) - [Recettes](https://github.com/cyberbobjr/LiveWire/wiki/FR-08-recettes) - [Options sandbox](https://github.com/cyberbobjr/LiveWire/wiki/FR-11-options-sandbox) - [Multijoueur](https://github.com/cyberbobjr/LiveWire/wiki/FR-12-multijoueur)
