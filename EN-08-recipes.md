@@ -131,7 +131,7 @@ also gives a solar cell.
 
 ## Extended recipes
 
-LiveWire Extended adds eight make recipes, all at Electrical 3 and all with a screwdriver, and four dismantle recipes with no level (terminal and boards). Their ingredients are listed in [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/EN-14-livewire-extended#recipes).
+LiveWire Extended adds eight make recipes, all at Electrical 3 and all with a screwdriver, and seven dismantle recipes with no level (terminal, boards and breakers). Their ingredients are listed in [LiveWire Extended](https://github.com/cyberbobjr/LiveWire/wiki/EN-14-livewire-extended#recipes).
 
 | Recipe | Result | Time |
 |---|---|---|
